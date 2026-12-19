@@ -8,6 +8,10 @@ ouvrir des PR et pose la variable `RELEASES_ENABLED`). Ensuite, release-please
 tient une PR de release à jour ; la fusionner crée le tag, la release GitHub et
 l’archive `guichet-<version>.zip`.
 
+Avant de fusionner la PR de release, ouvrez-la et approuvez ses workflows :
+GitHub les retient parce qu’elle vient de GitHub Actions. À refaire après
+chaque mise à jour de la PR.
+
 ## Chrome Web Store (désactivé)
 
 L’étape de publication de `release.yml` reste ignorée tant que les secrets

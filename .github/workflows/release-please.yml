@@ -1,6 +1,7 @@
 name: Release please
 
 # Opens and updates the release PR; merging it tags and publishes the release.
+# A person approves the release PR's workflows before it can merge (D-010).
 # Off until the repository variable RELEASES_ENABLED is "true" (D-010).
 
 on:
@@ -22,7 +23,6 @@ jobs:
       contents: write
       pull-requests: write
       issues: write
-      actions: write
     outputs:
       created: ${{ steps.release.outputs.release_created }}
       tag: ${{ steps.release.outputs.tag_name }}
@@ -32,13 +32,6 @@ jobs:
         with:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
-      # A PR opened with GITHUB_TOKEN starts no workflow: start CI ourselves.
-      - name: Run CI on the release PR
-        if: steps.release.outputs.pr != ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BRANCH: ${{ fromJSON(steps.release.outputs.pr || '{}').headBranchName }}
-        run: gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
 
   package:
     needs: release-please
