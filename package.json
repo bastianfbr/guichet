@@ -29,6 +29,7 @@
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
+    "@playwright/mcp": "^0.0.88",
     "@types/chrome": "^0.3.10",
     "@types/node": "^26.6.12",
     "fallow": "^3.59.0",
