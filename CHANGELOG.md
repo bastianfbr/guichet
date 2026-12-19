@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/bastianfbr/guichet/compare/v0.2.0...v0.2.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **ui:** keep the badge visible despite the page hiding undefined elements ([#26](https://github.com/bastianfbr/guichet/issues/26)) ([171d497](https://github.com/bastianfbr/guichet/commit/171d497f8c19c2e78cb6ff4698c0242e320e8329))
+
 ## [0.2.0](https://github.com/bastianfbr/guichet/compare/v0.1.0...v0.2.0) (2026-12-19)
 
 
