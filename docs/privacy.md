@@ -2,8 +2,17 @@
 
 _19 décembre 2026._
 
-Guichet ne collecte, ne vend et ne transmet aucune donnée personnelle. Pas de
-compte, pas de statistiques, pas de télémétrie, pas de code distant.
+L’éditeur de Guichet ne reçoit et ne vend aucune donnée. Pas de compte, pas de
+statistiques, pas de télémétrie, pas de code distant.
+
+Pour afficher les chiffres, Guichet traite une information sur votre
+navigation : quel film vous consultez sur Letterboxd. Elle est transmise à
+Wikidata et à Allociné, et mise en cache sur votre appareil, comme décrit
+ci-dessous. Elle ne sert à rien d’autre.
+
+L’usage de ces informations respecte le règlement du Chrome Web Store sur les
+données des utilisateurs, y compris ses exigences d’usage limité (_Limited
+Use_).
 
 ## Ce qui quitte votre navigateur
 
