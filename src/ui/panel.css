@@ -51,6 +51,11 @@
   position: relative;
   display: inline-block;
   margin: 10px 0 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
   color: var(--g-accent);
   font-size: 12px;
   font-weight: 600;
@@ -61,7 +66,7 @@
 .link::after {
   content: '';
   position: absolute;
-  inset: -14px -4px;
+  inset: -15px -4px;
 }
 
 .link:focus-visible {

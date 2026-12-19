@@ -8,6 +8,7 @@ const NOW = Date.UTC(2026, 11, 19)
 const ok: BoxOfficeFr = {
   status: 'ok',
   firstWeek: 1,
+  weeks: [1, 1],
   cumul: 2,
   allocineId: 3,
   allocineUrl: 'u',

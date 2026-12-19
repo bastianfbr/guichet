@@ -17,6 +17,7 @@ that supersedes it.
 | D-010 | Releases by release-please; workflows chained explicitly         | agreed |
 | D-011 | Agent settings only restrict; auto-approvals are opt-in          | agreed |
 | D-012 | Figures are always shown, in the page flow; no hover or click    | agreed |
+| D-013 | The weekly chart opens in a modal dialog, which links Allociné   | agreed |
 
 ---
 
@@ -111,3 +112,10 @@ The allow list and the MCP server approval are in
 popover is gone: a panel is appended to the poster box, in the page flow, so it
 pushes Letterboxd's content down instead of covering it. The badge stays on the
 poster as a plain label. Supersedes the mock-up's hover behaviour.
+
+### D-013 Weekly detail
+
+**2026-12-19.** “Détail par semaine” opens a native modal `<dialog>` inside
+the closed shadow root: weekly bars and the link to Allociné. D-012 still holds
+for the headline figures. The weekly counts come from the page already fetched
+(no new request or permission); cached figures moved to `v2:box:` keys.
