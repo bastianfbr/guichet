@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/cover.png" alt="Guichet : le box-office France sur Letterboxd" width="100%" />
+  <img src="docs/assets/cover.png" alt="Guichet : le box-office France sur Letterboxd" width="100%" />
 </p>
 
 <p align="center">
@@ -8,8 +8,8 @@
   <img src="https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white" alt="Chrome, Manifest V3" />
 </p>
 
-**Combien d’entrées ce film a-t-il fait en France ?** Guichet répond sur sa
-fiche Letterboxd : le cumul sur l’affiche, la 1re semaine juste en dessous, et
+**Combien d’entrées ce film a-t-il fait en France ?** Guichet répond sur sa
+fiche Letterboxd : le cumul sur l’affiche, la 1re semaine juste en dessous, et
 le détail semaine par semaine en un clic.
 
 ## Aperçu
@@ -19,16 +19,16 @@ le détail semaine par semaine en un clic.
 </p>
 
 <p align="center">
-  <img src="docs/assets/detail.png" alt="La boîte de dialogue : les entrées semaine par semaine en barres et le bouton vers Allociné" width="80%" />
+  <img src="docs/assets/detail.png" alt="La boîte de dialogue : les entrées semaine par semaine en barres et le bouton vers Allociné" width="80%" />
 </p>
 
 <p align="center"><sub>Film et chiffres inventés.</sub></p>
 
-- **Discret** : un badge sur l’affiche et un petit bloc dessous, sans rien recouvrir.
-- **Silencieux** : sans donnée (film non sorti, inconnu, hors ligne), rien ne
+- **Discret** : un badge sur l’affiche et un petit bloc dessous, sans rien recouvrir.
+- **Silencieux** : sans donnée (film non sorti, inconnu, hors ligne), rien ne
   s’affiche.
-- **Sobre** : aucun compte, aucune statistique, deux permissions de site.
-- **Accessible** : utilisable au clavier, fermeture par Échap.
+- **Sobre** : aucun compte, aucune statistique, deux permissions de site.
+- **Accessible** : utilisable au clavier, fermeture par Échap.
 
 ## Installer
 
@@ -63,7 +63,7 @@ flowchart LR
 ```
 
 Une requête Allociné au maximum par film et par visite, sans cookie. La
-couverture de Wikidata est incomplète : sur 31 films récents, 29 ont été trouvés
+couverture de Wikidata est incomplète : sur 31 films récents, 29 ont été trouvés
 ([détail](docs/data-sources.md)).
 
 ## Développer
@@ -75,7 +75,7 @@ pnpm visuals   # régénère les images de cette page
 pnpm check     # toutes les vérifications
 ```
 
-Node ≥ 22. Le dépôt est pensé pour le travail à plusieurs agents : les règles
+Node ≥ 22. Le dépôt est pensé pour le travail à plusieurs agents : les règles
 sont dans [AGENTS.md](AGENTS.md).
 
 | Document                            | Contenu                                 |
@@ -89,5 +89,5 @@ sont dans [AGENTS.md](AGENTS.md).
 ---
 
 <sub>Projet indépendant, **non affilié** à Letterboxd ni à Allociné. Les données
-appartiennent à leurs détenteurs (source : Allociné, chiffres CBO). Usage
+appartiennent à leurs détenteurs (source : Allociné, chiffres CBO). Usage
 personnel.</sub>
