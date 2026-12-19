@@ -16,6 +16,8 @@ const PREFIX = 'v1:'
 const SETTINGS = `${PREFIX}settings:`
 const ENABLED = `${SETTINGS}enabled`
 
+export type Cache = ReturnType<typeof createCache>
+
 export function createCache(area: Area = browser.storage.local, now: () => number = Date.now) {
   async function read<T>(key: string): Promise<T | undefined> {
     const entry = (await area.get(key))[key] as Entry<T> | undefined
