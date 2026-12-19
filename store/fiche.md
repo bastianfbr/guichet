@@ -34,22 +34,16 @@ Afficher le nombre d’entrées en France d’un film sur sa fiche Letterboxd.
 
 Enregistrer sur l’appareil le réglage d’activation et le cache des correspondances entre films et des chiffres déjà consultés, réutilisé pendant 6 heures à 30 jours et effaçable par « Vider le cache ».
 
-**Justification de l’accès à `https://www.wikidata.org/w/api.php*`** :
+**Justification de l’accès à l’hôte** (un seul champ dans le formulaire) :
 
-Trouver l’identifiant Allociné du film à partir de son _slug_ Letterboxd et de son identifiant TMDB.
-
-**Justification de l’accès à `https://www.allocine.fr/film/*`** :
-
-Lire la page box-office du film pour en extraire les entrées de la 1re semaine, le cumul et le détail par semaine.
-
-**Justification du script de contenu sur `https://letterboxd.com/film/*`** :
-
-Lire le _slug_ et l’identifiant TMDB du film sur sa fiche, puis y afficher le badge sur l’affiche et le panneau des entrées.
+- `https://letterboxd.com/film/*` : lire le _slug_ et l’identifiant TMDB du film sur sa fiche, puis y afficher le badge et le panneau des entrées.
+- `https://www.wikidata.org/w/api.php*` : trouver l’identifiant Allociné du film à partir de ces deux valeurs.
+- `https://www.allocine.fr/film/*` : lire la page box-office du film pour en extraire la 1re semaine, le cumul et le détail par semaine.
 
 ## Cases du formulaire CWS
 
 - **Code distant** : non.
-- **Collecte de données** : aucune case de type de données à cocher.
+- **Consommation des données** : cocher « Historique Web » et « Contenu du site Web ». Le film consulté est lu sur la page, transmis à Wikidata et Allociné et mis en cache sur l’appareil ; l’éditeur ne reçoit rien.
 - **Attestations** à cocher : pas de vente ni de transfert de données à des tiers hors des cas autorisés ; pas d’usage sans rapport avec l’objectif unique ; pas d’usage pour évaluer la solvabilité ou accorder un prêt.
 - **Politique de confidentialité** : https://github.com/bastianfbr/guichet/blob/main/docs/privacy.md
 
