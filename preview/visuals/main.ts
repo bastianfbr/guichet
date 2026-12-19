@@ -8,6 +8,25 @@ const figures = {
   allocineUrl: 'https://example.org/',
 }
 
-for (const slot of document.querySelectorAll<HTMLElement>('.slot')) {
+for (const slot of document.querySelectorAll<HTMLElement>('.slot:not(.open-detail)')) {
   mountWidget(slot, figures)
+}
+
+// The open dialog, as a reader sees it over the page.
+for (const slot of document.querySelectorAll<HTMLElement>('.open-detail')) {
+  const { root } = mountWidget(slot, figures)
+  root.querySelector<HTMLButtonElement>('.link')?.click()
+  // No focus ring on a still image.
+  ;(root.activeElement as HTMLElement | null)?.blur()
+}
+
+// The dialog as a card beside the poster: not modal, the rest of its widget hidden.
+for (const slot of document.querySelectorAll<HTMLElement>('.card')) {
+  const { root } = mountWidget(slot, figures)
+  for (const part of root.querySelectorAll<HTMLElement>('.overlay, .panel')) part.hidden = true
+  const dialog = root.querySelector('dialog')
+  if (dialog) {
+    dialog.style.cssText = 'position: static; width: 100%; margin: 0'
+    dialog.setAttribute('open', '')
+  }
 }

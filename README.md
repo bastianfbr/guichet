@@ -9,12 +9,17 @@
 </p>
 
 **Combien d’entrées ce film a-t-il fait en France ?** Guichet répond sur sa
-fiche Letterboxd : le cumul sur l’affiche, et la 1re semaine juste en dessous.
+fiche Letterboxd : le cumul sur l’affiche, la 1re semaine juste en dessous, et
+le détail semaine par semaine en un clic.
 
 ## Aperçu
 
 <p align="center">
   <img src="docs/assets/states.png" alt="Le badge sur l’affiche et, dessous, le bloc avec la 1re semaine et le cumul" width="80%" />
+</p>
+
+<p align="center">
+  <img src="docs/assets/detail.png" alt="La boîte de dialogue : les entrées semaine par semaine en barres et le bouton vers Allociné" width="80%" />
 </p>
 
 <p align="center"><sub>Film et chiffres inventés.</sub></p>
