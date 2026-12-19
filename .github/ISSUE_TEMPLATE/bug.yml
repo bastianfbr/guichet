@@ -1,0 +1,19 @@
+name: Bug
+description: Quelque chose ne marche pas
+labels: [bug]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Fiche concernée
+      placeholder: https://letterboxd.com/film/…
+  - type: textarea
+    id: what
+    attributes:
+      label: Ce qui se passe, et ce qui était attendu
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version de Chrome et de l’extension
