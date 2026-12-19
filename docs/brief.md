@@ -3,8 +3,8 @@
 ## Le produit
 
 Sur `https://letterboxd.com/film/*`, un badge apparaît en bas à gauche de
-l'affiche : drapeau tricolore et cumul d'entrées (`1 204 910`). Au survol, au
-focus clavier ou au clic, une infobulle s'ouvre sous l'affiche :
+l'affiche : drapeau tricolore et cumul d'entrées (`1 204 910`). Sous
+l'affiche, un bloc reste affiché en permanence, sans survol ni clic (D-012) :
 
 - titre « BOX-OFFICE FRANCE » ;
 - « 1re semaine » : entrées de la première semaine ;
@@ -24,17 +24,17 @@ bouton « Vider le cache », la source et un lien vers le dépôt.
 vivent dans `src/ui/tokens.css`. La maquette n'affiche pas la ligne de source :
 elle est tout de même demandée ci-dessus, et fait foi.
 
-| Élément   | Mesures                                                                                              |
-| --------- | ---------------------------------------------------------------------------------------------------- |
-| Badge     | hauteur 30, rayon 15, padding 12, bordure 1, texte 12/700, drapeau 12×12, à 10 px du coin bas gauche |
-| Infobulle | largeur de l'affiche, 14 px dessous, padding 14, rayon 8, ombre `0 10px 28px`                        |
-| Texte     | titre 11/700 majuscules, libellés 12, valeurs 18/700, note 11, lien 12/600                           |
+| Élément | Mesures                                                                                              |
+| ------- | ---------------------------------------------------------------------------------------------------- |
+| Badge   | hauteur 30, rayon 15, padding 12, bordure 1, texte 12/700, drapeau 12×12, à 10 px du coin bas gauche |
+| Bloc    | largeur de l'affiche, 14 px d'espace, padding 14, rayon 8, ombre `0 10px 28px`                       |
+| Texte   | titre 11/700 majuscules, libellés 12, valeurs 18/700, note 11, lien 12/600                           |
 
 ## Accessibilité
 
-Badge `<button aria-expanded aria-controls>`, infobulle `role="dialog"` non
-modale fermée par Échap et clic extérieur, zone cliquable d'au moins 44 px,
-contrastes d'au moins 4,5:1, `prefers-reduced-motion` respecté.
+Bloc `<section aria-labelledby>`, badge masqué aux lecteurs d'écran (le bloc
+dit la même chose), lien cliquable sur au moins 44 px, contrastes d'au moins
+4,5:1.
 
 ## Hors périmètre de la v1
 

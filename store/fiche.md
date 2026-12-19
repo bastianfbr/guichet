@@ -10,8 +10,7 @@ sur les fiches Letterboxd. Projet indépendant, non affilié.
 ## Description
 
 Combien d’entrées ce film a-t-il fait en France ? Guichet l’affiche sur sa
-fiche Letterboxd : un badge sur l’affiche donne le cumul ; au survol, au clavier
-ou au clic, la 1re semaine, le cumul et un lien vers le détail par semaine.
+fiche Letterboxd : un badge sur l’affiche donne le cumul ; dessous, la 1re semaine, le cumul et un lien vers le détail par semaine.
 
 - Rien ne s’affiche quand il n’y a pas de donnée.
 - Aucun compte, aucune statistique, aucun pistage.

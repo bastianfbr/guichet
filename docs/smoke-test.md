@@ -14,9 +14,10 @@ Après `pnpm build`, chargez `.output/chrome-mv3` dans `chrome://extensions`.
 ## Sur la fiche
 
 - [ ] Badge en bas à gauche de l’affiche, sans cacher les boutons de survol.
-- [ ] Survol : l’infobulle s’ouvre sous l’affiche, **au-dessus** du reste.
-- [ ] Clic : elle reste ; second clic, Échap ou clic ailleurs : elle se ferme.
-- [ ] Clavier : Tab jusqu’au badge puis au lien ; Échap rend le focus au badge.
+- [ ] Le bloc est affiché d’emblée sous les compteurs de l’affiche, et pousse
+      la suite de la colonne sans rien recouvrir.
+- [ ] Survol et clic ne changent rien.
+- [ ] Clavier : Tab atteint le lien du bloc.
 - [ ] « Détail par semaine » ouvre la bonne page Allociné dans un nouvel onglet.
 
 ## Sans donnée
