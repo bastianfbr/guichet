@@ -1,0 +1,33 @@
+# Git hooks, installed by `pnpm install`. Never skip them (`--no-verify` and
+# `LEFTHOOK=0` are denied in .claude/settings.json): fix what they report.
+
+pre-commit:
+  # Sequential: the fixers may rewrite the same staged file.
+  piped: true
+  commands:
+    1-oxlint:
+      glob: '*.{ts,js,mjs,mts}'
+      run: pnpm exec oxlint --fix --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+    2-oxfmt:
+      glob: '*.{ts,js,mjs,mts,css,html,json,md,yml,yaml}'
+      run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+    3-suppressions:
+      glob: '*.{ts,js,mjs,mts}'
+      run: pnpm run lint:suppressions
+
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm exec commitlint --edit {1}
+
+pre-push:
+  parallel: true
+  commands:
+    typecheck:
+      run: pnpm typecheck
+    unit-tests:
+      run: pnpm test
+    fallow:
+      run: pnpm lint:unused
