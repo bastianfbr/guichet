@@ -24,11 +24,11 @@ bouton « Vider le cache », la source et un lien vers le dépôt.
 vivent dans `src/ui/tokens.css`. La maquette n'affiche pas la ligne de source :
 elle est tout de même demandée ci-dessus, et fait foi.
 
-| Élément   | Mesures                                                                 |
-| --------- | ----------------------------------------------------------------------- |
+| Élément   | Mesures                                                                                              |
+| --------- | ---------------------------------------------------------------------------------------------------- |
 | Badge     | hauteur 30, rayon 15, padding 12, bordure 1, texte 12/700, drapeau 12×12, à 10 px du coin bas gauche |
-| Infobulle | largeur de l'affiche, 14 px dessous, padding 14, rayon 8, ombre `0 10px 28px` |
-| Texte     | titre 11/700 majuscules, libellés 12, valeurs 18/700, note 11, lien 12/600 |
+| Infobulle | largeur de l'affiche, 14 px dessous, padding 14, rayon 8, ombre `0 10px 28px`                        |
+| Texte     | titre 11/700 majuscules, libellés 12, valeurs 18/700, note 11, lien 12/600                           |
 
 ## Accessibilité
 
