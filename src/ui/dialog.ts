@@ -39,7 +39,7 @@ export function createDialog(doc: Document, figures: Figures): HTMLDialogElement
       'p',
       { class: 'total' },
       element(doc, 'strong', {}, formatAdmissions(figures.cumul)),
-      ` entrées cumulées · ${count} semaine${count > 1 ? 's' : ''}`,
+      ` entrées cumulées · ${count}\u00a0semaine${count > 1 ? 's' : ''}`,
     ),
     createChart(doc, figures.weeks),
     element(doc, 'p', { class: 'note' }, 'Entrées en salles par semaine · S1 = 1re semaine'),
