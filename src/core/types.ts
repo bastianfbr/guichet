@@ -4,6 +4,7 @@ export type BoxOfficeFr =
   | {
       status: 'ok'
       firstWeek: number
+      weeks: number[]
       cumul: number
       allocineId: number
       allocineUrl: string

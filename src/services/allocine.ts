@@ -33,10 +33,11 @@ export async function fetchBoxOffice(
   try {
     const figures = parseBoxOffice(reply.body)
     if (!figures) return notFound
-    const { firstWeek, cumul, lastWeekEnd } = figures
+    const { firstWeek, weeks, cumul, lastWeekEnd } = figures
     const result: BoxOfficeFr = {
       status: 'ok',
       firstWeek,
+      weeks,
       cumul,
       allocineId: id,
       allocineUrl,

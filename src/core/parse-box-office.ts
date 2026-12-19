@@ -3,6 +3,8 @@ import { parseWeekEnd } from './parse-week'
 
 type FranceBoxOffice = {
   firstWeek: number
+  /** Admissions of each week, oldest first, up to the last one that had any. */
+  weeks: number[]
   cumul: number
   /** End of the last week that had admissions; null if unreadable. */
   lastWeekEnd: number | null
@@ -31,6 +33,12 @@ export function parseBoxOffice(html: string): FranceBoxOffice | null {
   // Rows are chronological and the last ones can read 0.
   const cumul = Math.max(...weeks.map((week) => week.cumul))
   if (cumul === 0) return null
-  const last = weeks.findLast((week) => week.entries > 0)
-  return { firstWeek: first.entries, cumul, lastWeekEnd: last ? parseWeekEnd(last.label) : null }
+  const lastIndex = weeks.findLastIndex((week) => week.entries > 0)
+  const last = weeks[lastIndex]
+  return {
+    firstWeek: first.entries,
+    weeks: weeks.slice(0, lastIndex + 1).map((week) => week.entries),
+    cumul,
+    lastWeekEnd: last ? parseWeekEnd(last.label) : null,
+  }
 }

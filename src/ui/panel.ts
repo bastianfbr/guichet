@@ -1,7 +1,7 @@
 import { formatAdmissions } from '@/src/core/format'
 import { element } from './element'
 
-export type Figures = { firstWeek: number; cumul: number; allocineUrl: string }
+export type Figures = { firstWeek: number; weeks: number[]; cumul: number; allocineUrl: string }
 
 const row = (doc: Document, label: string, count: number) =>
   element(
@@ -14,7 +14,17 @@ const row = (doc: Document, label: string, count: number) =>
 
 const TITLE_ID = 'guichet-title'
 
-export function createPanel(doc: Document, figures: Figures): HTMLElement {
+export function createPanel(doc: Document, figures: Figures, onDetail: () => void): HTMLElement {
+  const detail = element(
+    doc,
+    'button',
+    { type: 'button', class: 'link', 'aria-haspopup': 'dialog' },
+    'Détail par semaine\u00a0→',
+  )
+  detail.addEventListener('click', (event) => {
+    event.stopPropagation()
+    onDetail()
+  })
   return element(
     doc,
     'section',
@@ -28,12 +38,7 @@ export function createPanel(doc: Document, figures: Figures): HTMLElement {
       row(doc, 'Cumul', figures.cumul),
     ),
     element(doc, 'p', { class: 'note' }, 'entrées en salles'),
-    element(
-      doc,
-      'a',
-      { class: 'link', href: figures.allocineUrl, target: '_blank', rel: 'noopener noreferrer' },
-      'Détail par semaine →',
-    ),
+    detail,
     element(doc, 'p', { class: 'source' }, 'Source : Allociné (CBO)'),
   )
 }

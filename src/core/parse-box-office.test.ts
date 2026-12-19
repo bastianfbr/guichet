@@ -8,6 +8,7 @@ const fixture = (id: number) => readFileSync(`test/fixtures/allocine-${id}-2026-
 it('reads a long run that also has a US table', () => {
   expect(parseBoxOffice(fixture(255238))).toEqual({
     firstWeek: 376842,
+    weeks: expect.arrayContaining([376842]),
     cumul: 1884582,
     lastWeekEnd: Date.UTC(2020, 2, 18),
   })
@@ -16,6 +17,7 @@ it('reads a long run that also has a US table', () => {
 it('reads a film released this week', () => {
   expect(parseBoxOffice(fixture(1000018371))).toEqual({
     firstWeek: 862887,
+    weeks: [862887],
     cumul: 862887,
     lastWeekEnd: Date.UTC(2026, 11, 16),
   })
@@ -30,6 +32,12 @@ it('takes the highest total when the last rows read 0', () => {
   expect(result).toMatchObject({ firstWeek: 220345, cumul: 687273 })
   // The last row has 0 admissions: it must not count as "still running".
   expect(result?.lastWeekEnd).toBeLessThan(Date.UTC(2026, 5, 10))
+})
+
+it('lists the weeks up to the last one with admissions', () => {
+  const weeks = parseBoxOffice(fixture(1000008860))?.weeks ?? []
+  expect(weeks[0]).toBe(220345)
+  expect(weeks.at(-1)).toBeGreaterThan(0)
 })
 
 it('finds nothing on a page without a France table', () => {
