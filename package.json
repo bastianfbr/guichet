@@ -1,6 +1,6 @@
 {
   "name": "guichet",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Le box-office France sur les fiches Letterboxd. Projet indépendant, non affilié.",
   "private": true,
   "license": "MIT",

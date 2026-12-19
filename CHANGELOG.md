@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0](https://github.com/bastianfbr/guichet/compare/v0.2.1...v0.3.0) (2026-12-19)
+
+
+### Features
+
+* **ui:** keep the box-office figures always visible ([#31](https://github.com/bastianfbr/guichet/issues/31)) ([dc08f6a](https://github.com/bastianfbr/guichet/commit/dc08f6a6dc209ebdf60e9aec8bab112d65813812))
+* **ui:** show weekly admissions in a dialog ([#34](https://github.com/bastianfbr/guichet/issues/34)) ([3efb4f4](https://github.com/bastianfbr/guichet/commit/3efb4f447f4dddc6542204ea6aeb05f1957da31f))
+
 ## [0.2.1](https://github.com/bastianfbr/guichet/compare/v0.2.0...v0.2.1) (2026-12-19)
 
 
