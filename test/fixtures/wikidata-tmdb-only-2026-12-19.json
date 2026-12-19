@@ -1,0 +1,24 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 113073700,
+    "ns": 0,
+    "title": "Q118567428",
+    "index": 1,
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "contentmodel": "wikibase-item",
+        "contentformat": "application/json",
+        "content": "{\"id\": \"Q118567428\", \"claims\": {\"P6127\": [{\"mainsnak\": {\"datavalue\": {\"value\": \"beating-hearts-2024\"}}, \"rank\": \"normal\"}], \"P4947\": [{\"mainsnak\": {\"datavalue\": {\"value\": \"959604\"}}, \"rank\": \"normal\"}], \"P1265\": [{\"mainsnak\": {\"datavalue\": {\"value\": \"221617\"}}, \"rank\": \"normal\"}]}}"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}
