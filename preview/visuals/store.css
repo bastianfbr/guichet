@@ -1,0 +1,56 @@
+/* The Chrome Web Store images, on top of visuals.css. */
+.store,
+.promo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.store {
+  width: 1280px;
+  height: 800px;
+  padding: 0 150px 0 100px;
+}
+
+.store h1 {
+  max-width: 620px;
+  font-size: 60px;
+  line-height: 1.1;
+}
+
+/* Enlarged so the figures stay readable in the store's thumbnails. */
+.store .slot {
+  zoom: 1.3;
+}
+
+.promo {
+  width: 440px;
+  height: 280px;
+  padding: 0 28px;
+}
+
+.promo .mark {
+  width: 72px;
+  height: 72px;
+  margin-left: -4px;
+}
+
+.promo h1 {
+  margin: 16px 0 6px;
+  font-size: 48px;
+}
+
+.promo .pitch {
+  max-width: 210px;
+  margin: 0;
+  color: #cfd8e0;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+/* Only the poster and its badge fit the tile. */
+.promo .slot {
+  width: 140px;
+  height: 210px;
+  overflow: hidden;
+}

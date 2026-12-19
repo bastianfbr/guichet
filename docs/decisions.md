@@ -19,6 +19,7 @@ that supersedes it.
 | D-012 | Figures are always shown, in the page flow; no hover or click    | agreed |
 | D-013 | The weekly chart opens in a modal dialog, which links Allociné   | agreed |
 | D-014 | Releases are cut by hand from the owner's account                | agreed |
+| D-015 | The icon is a cinema ticket in the flag colours                  | agreed |
 
 ---
 
@@ -128,3 +129,11 @@ for the headline figures. The weekly counts come from the page already fetched
 `package.json` in a PR, then `pnpm release` creates the tag and the GitHub
 release with their account; `release.yml` runs on `release: published` and
 attaches the zip.
+
+### D-015 Ticket icon
+
+**2026-12-19.** Supersedes the icon sentence of D-001. The three flag bars said
+“France” but not “cinema”. The icon is a ticket with a blue and a red stripe on
+the dark badge ground, drawn by `scripts/icons.mjs`; 16 px has its own, larger
+ticket. The badge on the poster keeps the small flag: it says the figures are
+French.
