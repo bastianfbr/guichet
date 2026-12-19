@@ -1,6 +1,6 @@
 #!/bin/sh
-# Asks for a release: checks main locally, then lets release-please open the
-# release PR. No manual tag, ever.
+# Publishes the version of package.json from a clean main, under your own
+# account (D-014). The release then triggers release.yml, which attaches the zip.
 set -eu
 cd "$(dirname "$0")/.."
 
@@ -17,5 +17,9 @@ fi
 pnpm install --frozen-lockfile
 pnpm check
 pnpm build
-gh workflow run release-please.yml --ref main
-echo "release: merge the release PR once it is green"
+tag="v$(node -p 'require("./package.json").version')"
+if git ls-remote --exit-code --tags origin "$tag" >/dev/null; then
+  echo "release: $tag exists. Bump \"version\" in package.json through a PR first." >&2
+  exit 1
+fi
+gh release create "$tag" --target "$(git rev-parse HEAD)" --title "$tag" --generate-notes

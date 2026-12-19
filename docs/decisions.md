@@ -14,10 +14,11 @@ that supersedes it.
 | D-007 | Good conduct towards Allociné and Wikidata                       | agreed |
 | D-008 | Parse with htmlparser2 in the service worker; no HTML injection  | agreed |
 | D-009 | Versioned cache with TTLs computed in `core`                     | agreed |
-| D-010 | Releases by release-please; workflows chained explicitly         | agreed |
+| D-010 | Releases by release-please; workflows chained explicitly         | D-014  |
 | D-011 | Agent settings only restrict; auto-approvals are opt-in          | agreed |
 | D-012 | Figures are always shown, in the page flow; no hover or click    | agreed |
 | D-013 | The weekly chart opens in a modal dialog, which links Allociné   | agreed |
+| D-014 | Releases are cut by hand from the owner's account                | agreed |
 
 ---
 
@@ -119,3 +120,11 @@ poster as a plain label. Supersedes the mock-up's hover behaviour.
 the closed shadow root: weekly bars and the link to Allociné. D-012 still holds
 for the headline figures. The weekly counts come from the page already fetched
 (no new request or permission); cached figures moved to `v2:box:` keys.
+
+### D-014 Releases by hand
+
+**2026-12-19.** Supersedes D-010. release-please committed as
+`github-actions[bot]`, which GitHub lists as a contributor. The owner bumps
+`package.json` in a PR, then `pnpm release` creates the tag and the GitHub
+release with their account; `release.yml` runs on `release: published` and
+attaches the zip.
