@@ -58,10 +58,11 @@ body {
 }
 
 .mark {
-  width: 64px;
-  height: 64px;
-  border-radius: 12px;
-  background: linear-gradient(90deg, #3b6fd8 33.34%, #f4f4f4 0 66.67%, #e0453a 0);
+  width: 128px;
+  height: 128px;
+  /* The icon has its own margin: line its ground up with the title. */
+  margin-left: -8px;
+  background: url('../../public/icon/128.png') center / contain;
 }
 
 h1 {
