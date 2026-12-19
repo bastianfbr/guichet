@@ -9,17 +9,17 @@
 </p>
 
 **Combien d’entrées ce film a-t-il fait en France ?** Guichet répond sur sa
-fiche Letterboxd : le cumul sur l’affiche, et la 1re semaine au survol.
+fiche Letterboxd : le cumul sur l’affiche, et la 1re semaine juste en dessous.
 
 ## Aperçu
 
 <p align="center">
-  <img src="docs/assets/states.png" alt="Le badge sur l’affiche, puis l’infobulle avec la 1re semaine et le cumul" width="80%" />
+  <img src="docs/assets/states.png" alt="Le badge sur l’affiche et, dessous, le bloc avec la 1re semaine et le cumul" width="80%" />
 </p>
 
 <p align="center"><sub>Film et chiffres inventés.</sub></p>
 
-- **Discret** : un badge sur l’affiche, rien d’autre tant qu’on ne le touche pas.
+- **Discret** : un badge sur l’affiche et un petit bloc dessous, sans rien recouvrir.
 - **Silencieux** : sans donnée (film non sorti, inconnu, hors ligne), rien ne
   s’affiche.
 - **Sobre** : aucun compte, aucune statistique, deux permissions de site.
@@ -65,7 +65,7 @@ couverture de Wikidata est incomplète : sur 31 films récents, 29 ont été tro
 
 ```sh
 pnpm dev       # extension avec rechargement
-pnpm preview   # badge et infobulle avec des données factices
+pnpm preview   # badge et bloc avec des données factices
 pnpm visuals   # régénère les images de cette page
 pnpm check     # toutes les vérifications
 ```

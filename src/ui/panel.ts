@@ -12,13 +12,14 @@ const row = (doc: Document, label: string, count: number) =>
     element(doc, 'dd', {}, formatAdmissions(count)),
   )
 
-export function createPopover(doc: Document, figures: Figures, id: string): HTMLDivElement {
-  const titleId = `${id}-title`
-  const popover = element(
+const TITLE_ID = 'guichet-title'
+
+export function createPanel(doc: Document, figures: Figures): HTMLElement {
+  return element(
     doc,
-    'div',
-    { id, class: 'popover', role: 'dialog', 'aria-labelledby': titleId },
-    element(doc, 'p', { id: titleId, class: 'title' }, 'Box-office France'),
+    'section',
+    { class: 'panel', 'aria-labelledby': TITLE_ID },
+    element(doc, 'p', { id: TITLE_ID, class: 'title' }, 'Box-office France'),
     element(
       doc,
       'dl',
@@ -35,6 +36,4 @@ export function createPopover(doc: Document, figures: Figures, id: string): HTML
     ),
     element(doc, 'p', { class: 'source' }, 'Source : Allociné (CBO)'),
   )
-  popover.hidden = true
-  return popover
 }
