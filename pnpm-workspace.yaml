@@ -1,0 +1,8 @@
+onlyBuiltDependencies:
+  - esbuild
+  - lefthook
+  - spawn-sync
+allowBuilds:
+  esbuild: true
+  lefthook: true
+  spawn-sync: true
