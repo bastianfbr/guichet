@@ -1,52 +1,88 @@
-# Guichet
+<p align="center">
+  <img src="docs/assets/cover.png" alt="Guichet : le box-office France sur Letterboxd" width="100%" />
+</p>
 
-**Le box-office France sur Letterboxd.** Une extension Chrome qui affiche, sur
-la fiche d’un film, ses entrées en salles en France : 1re semaine et cumul.
+<p align="center">
+  <a href="https://github.com/bastianfbr/guichet/actions/workflows/ci.yml"><img src="https://github.com/bastianfbr/guichet/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/bastianfbr/guichet/releases/latest"><img src="https://img.shields.io/github/v/release/bastianfbr/guichet?label=version" alt="Dernière version" /></a>
+  <img src="https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white" alt="Chrome, Manifest V3" />
+</p>
 
-![Le badge et son infobulle sur une page factice](store/capture-1280x800.png)
+**Combien d’entrées ce film a-t-il fait en France ?** Guichet répond sur sa
+fiche Letterboxd : le cumul sur l’affiche, et la 1re semaine au survol.
 
-> Projet indépendant, **non affilié** à Letterboxd ni à Allociné. Les données
-> appartiennent à leurs détenteurs (source : Allociné, chiffres CBO). Usage
-> personnel.
+## Aperçu
+
+<p align="center">
+  <img src="docs/assets/states.png" alt="Le badge sur l’affiche, puis l’infobulle avec la 1re semaine et le cumul" width="80%" />
+</p>
+
+<p align="center"><sub>Film et chiffres inventés.</sub></p>
+
+- **Discret** : un badge sur l’affiche, rien d’autre tant qu’on ne le touche pas.
+- **Silencieux** : sans donnée (film non sorti, inconnu, hors ligne), rien ne
+  s’affiche.
+- **Sobre** : aucun compte, aucune statistique, deux permissions de site.
+- **Accessible** : utilisable au clavier, fermeture par Échap.
 
 ## Installer
 
-Pas encore sur le Chrome Web Store.
+Guichet n’est pas encore sur le Chrome Web Store.
+
+1. Téléchargez `guichet-<version>.zip` depuis la
+   [dernière release](https://github.com/bastianfbr/guichet/releases/latest)
+   (0.2.1 au minimum) et décompressez-le.
+2. Ouvrez `chrome://extensions` et activez le **Mode développeur**.
+3. **Charger l’extension non empaquetée** → choisissez le dossier décompressé.
+4. Ouvrez une fiche, par exemple
+   [Parasite](https://letterboxd.com/film/parasite-2019/).
+
+<details>
+<summary>Depuis les sources</summary>
 
 ```sh
 corepack enable
 pnpm install
-pnpm build
+pnpm build   # puis chargez le dossier .output/chrome-mv3
 ```
 
-Puis dans Chrome : `chrome://extensions` → « Mode développeur » → « Charger
-l’extension non empaquetée » → dossier `.output/chrome-mv3`. Ouvrez ensuite une
-fiche, par exemple `https://letterboxd.com/film/parasite-2019/`.
+</details>
 
 ## Comment ça marche
 
-1. La page donne le _slug_ du film (et son identifiant TMDB).
-2. Wikidata donne l’identifiant Allociné correspondant.
-3. La page box-office d’Allociné donne les chiffres, gardés en cache.
+```mermaid
+flowchart LR
+  A[Fiche Letterboxd] -->|slug, id TMDB| B[Wikidata]
+  B -->|id Allociné| C[Page box-office Allociné]
+  C -->|chiffres, mis en cache| D[Badge sur l’affiche]
+```
 
-Sans donnée (film non sorti en salles, inconnu de Wikidata, hors ligne), rien
-n’apparaît. La couverture de Wikidata est incomplète
-([mesure](docs/data-sources.md)).
+Une requête Allociné au maximum par film et par visite, sans cookie. La
+couverture de Wikidata est incomplète : sur 31 films récents, 29 ont été trouvés
+([détail](docs/data-sources.md)).
 
 ## Développer
 
 ```sh
 pnpm dev       # extension avec rechargement
 pnpm preview   # badge et infobulle avec des données factices
+pnpm visuals   # régénère les images de cette page
 pnpm check     # toutes les vérifications
 ```
 
-Node ≥ 22. Les règles du dépôt sont dans [AGENTS.md](AGENTS.md).
+Node ≥ 22. Le dépôt est pensé pour le travail à plusieurs agents : les règles
+sont dans [AGENTS.md](AGENTS.md).
 
-## Documentation
+| Document                            | Contenu                                 |
+| ----------------------------------- | --------------------------------------- |
+| [Cahier des charges](docs/brief.md) | le produit attendu                      |
+| [Décisions](docs/decisions.md)      | les choix et leurs raisons (en anglais) |
+| [Confidentialité](docs/privacy.md)  | ce qui quitte le navigateur             |
+| [Test manuel](docs/smoke-test.md)   | la vérification dans Chrome             |
+| [Publication](docs/publication.md)  | releases et Chrome Web Store            |
 
-- [Cahier des charges](docs/brief.md)
-- [Confidentialité](docs/privacy.md)
-- [Test manuel](docs/smoke-test.md)
-- [Décisions](docs/decisions.md) (en anglais)
-- [Publication](docs/publication.md)
+---
+
+<sub>Projet indépendant, **non affilié** à Letterboxd ni à Allociné. Les données
+appartiennent à leurs détenteurs (source : Allociné, chiffres CBO). Usage
+personnel.</sub>

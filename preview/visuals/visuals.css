@@ -1,0 +1,94 @@
+/* Pages screenshotted by scripts/visuals.mjs: not part of the extension. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: radial-gradient(1100px 700px at 75% 20%, #25374d, #14181c 65%);
+  color: #cfd8e0;
+  /* The system font has the narrow no-break space of the figures. */
+  font-family: system-ui, sans-serif;
+}
+
+.slot {
+  position: relative;
+  width: 230px;
+}
+
+.slot img {
+  display: block;
+  width: 100%;
+  border: 1px solid #3a4753;
+  border-radius: 6px;
+}
+
+.cover {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 1280px;
+  height: 640px;
+  padding: 0 170px 0 96px;
+}
+
+.cover .stage {
+  height: 580px;
+  padding-top: 4px;
+  transform: scale(1.05);
+}
+
+.mark {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #3b6fd8 33.34%, #f4f4f4 0 66.67%, #e0453a 0);
+}
+
+h1 {
+  margin: 28px 0 8px;
+  color: #fff;
+  font-size: 96px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.tagline {
+  margin: 0;
+  color: #fff;
+  font-size: 34px;
+}
+
+.pitch {
+  margin: 20px 0 0;
+  color: #9ab0c0;
+  font-size: 21px;
+  line-height: 1.5;
+}
+
+.note {
+  margin: 44px 0 0;
+  color: #8a9ba8;
+  font-size: 14px;
+}
+
+.states {
+  display: flex;
+  justify-content: center;
+  gap: 140px;
+  width: 960px;
+  height: 640px;
+  padding-top: 32px;
+}
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  margin-bottom: 14px;
+  color: #9ab0c0;
+  font-size: 15px;
+  text-align: center;
+}
