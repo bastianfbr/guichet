@@ -23,18 +23,6 @@ h1 {
   font-size: 16px;
 }
 
-.flag {
-  width: 14px;
-  height: 14px;
-  border-radius: 2px;
-  background: linear-gradient(
-    90deg,
-    var(--g-flag-blue) 33.34%,
-    var(--g-flag-white) 33.34% 66.67%,
-    var(--g-flag-red) 66.67%
-  );
-}
-
 .tagline,
 .hint,
 footer {
