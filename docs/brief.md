@@ -10,9 +10,13 @@ l'affiche, un bloc reste affiché en permanence, sans survol ni clic (D-012) :
 - « 1re semaine » : entrées de la première semaine ;
 - « Cumul » : entrées cumulées ;
 - mention « entrées en salles » ;
-- lien « Détail par semaine → » vers la page box-office du film sur Allociné
-  (nouvel onglet, `rel="noopener noreferrer"`) ;
+- bouton « Détail par semaine → » qui ouvre une boîte de dialogue (D-013) ;
 - « Source : Allociné (CBO) ».
+
+La boîte de dialogue montre le cumul, les entrées semaine par semaine en
+barres (la 1re en bleu, défilement si l’exploitation est longue) et un bouton
+« Voir sur Allociné » vers la page box-office du film (nouvel onglet,
+`rel="noopener noreferrer"`). Croix, Échap ou clic sur le fond la ferment.
 
 Sans donnée (film non sorti en salles, introuvable, erreur réseau), **rien ne
 s'affiche**. La popup contient un interrupteur « Activer l'extension », un

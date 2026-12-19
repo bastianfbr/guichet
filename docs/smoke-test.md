@@ -16,9 +16,11 @@ Après `pnpm build`, chargez `.output/chrome-mv3` dans `chrome://extensions`.
 - [ ] Badge en bas à gauche de l’affiche, sans cacher les boutons de survol.
 - [ ] Le bloc est affiché d’emblée sous les compteurs de l’affiche, et pousse
       la suite de la colonne sans rien recouvrir.
-- [ ] Survol et clic ne changent rien.
-- [ ] Clavier : Tab atteint le lien du bloc.
-- [ ] « Détail par semaine » ouvre la bonne page Allociné dans un nouvel onglet.
+- [ ] « Détail par semaine » ouvre la boîte ; croix, Échap et clic sur le fond
+      la ferment, sans rien déclencher sur la page.
+- [ ] Clavier : Tab atteint le bouton ; le focus y revient à la fermeture.
+- [ ] Longue exploitation (`parasite-2019/`) : le graphique défile.
+- [ ] « Voir sur Allociné » ouvre la bonne page dans un nouvel onglet.
 
 ## Sans donnée
 

@@ -12,5 +12,7 @@
   --g-flag-blue: #3b6fd8;
   --g-flag-white: #f4f4f4;
   --g-flag-red: #e0453a;
+  --g-bar: #5b7186;
+  --g-scrim: rgb(0 0 0 / 68%);
   --g-shadow: rgb(0 0 0 / 50%);
 }

@@ -13,6 +13,7 @@ it('returns the figures with their page', async () => {
   expect(result).toEqual({
     status: 'ok',
     firstWeek: 376842,
+    weeks: expect.arrayContaining([376842]),
     cumul: 1884582,
     allocineId: 255238,
     allocineUrl: 'https://www.allocine.fr/film/fichefilm-255238/box-office/',

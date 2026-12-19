@@ -8,11 +8,11 @@ paths:
 
 # UI
 
-- The badge and popover render in a **closed** Shadow DOM.
+- The badge, panel and dialog render in a **closed** Shadow DOM.
 - Colours only in `src/ui/tokens.css`, used through `var(--g-…)`.
 - `createElement` and `textContent` only, never `innerHTML`.
 - No remote font or asset. `font-family: inherit` on the page.
-- Badge: `button` with `aria-expanded`/`aria-controls`; popover: non-modal
-  `role="dialog"`, closed by Escape and outside click; 44 px hit areas;
-  contrast ≥ 4.5:1; honour `prefers-reduced-motion`.
+- Badge: a plain label. Weekly detail: native modal `<dialog>`, closed by the
+  cross, Escape or a backdrop click; 44 px hit areas; contrast ≥ 4.5:1; honour
+  `prefers-reduced-motion`.
 - UI copy in French.
