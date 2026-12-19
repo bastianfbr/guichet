@@ -1,14 +1,12 @@
 name: CI
 
 # The same checks as `pnpm check`, plus the build and the zip. `CI passed` is
-# the only status check required on main. workflow_dispatch lets
-# release-please.yml start it on its own PR (D-010).
+# the only status check required on main.
 
 on:
   pull_request:
   push:
     branches: [main]
-  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}

@@ -89,11 +89,14 @@ injected clock.
 
 ### D-010 Releases
 
-**2026-12-19.** release-please opens the release PR. Events made with
-`GITHUB_TOKEN` don't start other workflows, so `release-please.yml` starts CI
-on its PR and calls `release.yml` itself. It stays off until the owner turns
-it on (`scripts/github-setup.sh --enable-releases`), because it needs GitHub
-Actions to be allowed to open PRs.
+**2026-12-19.** release-please opens the release PR with `GITHUB_TOKEN`.
+GitHub holds that PR's workflows until a person with write access approves
+them, after each update of the PR; `CI passed` then counts as usual (seen on
+#22). A CI run started by `workflow_dispatch` succeeds but does not attach to
+the PR, so the workflow doesn't start one. Releases made with `GITHUB_TOKEN`
+start no other workflow, so `release-please.yml` calls `release.yml` itself.
+Releases stay off until the owner turns them on
+(`scripts/github-setup.sh --enable-releases`).
 
 ### D-011 Agent settings
 
