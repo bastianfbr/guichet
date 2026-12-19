@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { mountWidget, type Widget } from './widget'
 
@@ -70,4 +71,9 @@ it('lifts the poster only while open', () => {
   expect(container.style.zIndex).toBe('20')
   q('.badge').click()
   expect(container.style.zIndex).toBe('')
+})
+
+// The page hides `:not(:defined)`; happy-dom can't cascade into a shadow root.
+it('forces its host to stay visible', () => {
+  expect(readFileSync('src/ui/badge.css', 'utf8')).toContain('visibility: visible !important')
 })

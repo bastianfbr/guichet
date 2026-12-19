@@ -49,6 +49,8 @@ pour les films confidentiels et les sorties de la semaine.
 
 ## Letterboxd (fiche film)
 
+- La page applique `visibility: hidden` à `:not(:defined)`, donc à tout élément
+  personnalisé : l’hôte du badge force `visibility: visible !important`.
 - Affiche : `#js-poster-col div.film-poster` (230 × 345), dans une
   `section.poster-list` positionnée, avec `z-index: 0`.
 - Slug : l’URL `/film/<slug>/` ; repli `og:url`.

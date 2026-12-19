@@ -1,4 +1,9 @@
 /* A stand-in for the film page: not part of the extension. */
+/* Copied from the film page: it must not hide the extension. */
+:not(:defined) {
+  visibility: hidden;
+}
+
 body {
   margin: 0;
   background: #14181c;

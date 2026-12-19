@@ -5,6 +5,8 @@
   aspect-ratio: 2 / 3;
   z-index: 20;
   pointer-events: none;
+  /* Letterboxd hides `:not(:defined)`, which our host is. Only !important wins from in here. */
+  visibility: visible !important;
   color: var(--g-text);
   font-style: normal;
   font-weight: 400;
