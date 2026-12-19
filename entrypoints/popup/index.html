@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guichet</title>
+  </head>
+  <body>
+    <h1><span class="flag" aria-hidden="true"></span> Guichet</h1>
+    <p class="tagline">Le box-office France sur Letterboxd</p>
+
+    <label class="row">
+      <span>Activer l’extension</span>
+      <input type="checkbox" role="switch" id="enabled" />
+    </label>
+    <p class="hint">Prend effet au prochain chargement d’une fiche.</p>
+
+    <button type="button" id="clear">Vider le cache</button>
+    <p class="hint" id="status" role="status"></p>
+
+    <footer>
+      <p>Source : Allociné (CBO). Projet indépendant, non affilié à Letterboxd ni à Allociné.</p>
+      <a href="https://github.com/bastianfbr/guichet" target="_blank" rel="noopener noreferrer"
+        >Code source sur GitHub</a
+      >
+    </footer>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
