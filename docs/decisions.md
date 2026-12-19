@@ -3,19 +3,19 @@
 One entry per decision that binds future work. To change one, add an entry
 that supersedes it.
 
-| ID    | Decision                                                            | Status |
-| ----- | ------------------------------------------------------------------- | ------ |
-| D-001 | Product name Guichet; third-party brands never in names or icons    | agreed |
-| D-002 | WXT + strict TypeScript, Manifest V3, Chrome only                   | agreed |
-| D-003 | No UI framework: DOM, closed Shadow DOM, tokens in one file         | agreed |
-| D-004 | Structure enforced by tools                                         | agreed |
-| D-005 | Permissions: storage, Allociné film pages, the Wikidata SPARQL path | agreed |
-| D-006 | One SPARQL query maps a slug, with the TMDB id as fallback          | agreed |
-| D-007 | Good conduct towards Allociné and Wikidata                          | agreed |
-| D-008 | Parse with htmlparser2 in the service worker; no HTML injection     | agreed |
-| D-009 | Versioned cache with TTLs computed in `core`                        | agreed |
-| D-010 | Releases by release-please; workflows chained explicitly            | agreed |
-| D-011 | Agent settings only restrict; auto-approvals are opt-in             | agreed |
+| ID    | Decision                                                         | Status |
+| ----- | ---------------------------------------------------------------- | ------ |
+| D-001 | Product name Guichet; third-party brands never in names or icons | agreed |
+| D-002 | WXT + strict TypeScript, Manifest V3, Chrome only                | agreed |
+| D-003 | No UI framework: DOM, closed Shadow DOM, tokens in one file      | agreed |
+| D-004 | Structure enforced by tools                                      | agreed |
+| D-005 | Permissions: storage, Allociné film pages, the Wikidata API      | agreed |
+| D-006 | One MediaWiki API request maps a slug, TMDB id as fallback       | agreed |
+| D-007 | Good conduct towards Allociné and Wikidata                       | agreed |
+| D-008 | Parse with htmlparser2 in the service worker; no HTML injection  | agreed |
+| D-009 | Versioned cache with TTLs computed in `core`                     | agreed |
+| D-010 | Releases by release-please; workflows chained explicitly         | agreed |
+| D-011 | Agent settings only restrict; auto-approvals are opt-in          | agreed |
 
 ---
 
@@ -46,17 +46,21 @@ reasoned suppressions, no unused code. Git hooks and CI run them.
 ### D-005 Permissions
 
 **2026-12-19.** `storage`; host permissions
-`https://www.allocine.fr/film/*` and `https://query.wikidata.org/sparql*`;
+`https://www.allocine.fr/film/*` and `https://www.wikidata.org/w/api.php*`;
 content script on `https://letterboxd.com/film/*`. Anything more needs a new
 entry.
 
 ### D-006 Film mapping
 
-**2026-12-19.** One SPARQL request asks for the Wikidata item by Letterboxd
-slug (P6127) `UNION` by TMDB movie id (P4947, read from the page), and takes
-its AlloCiné id (P1265); a slug match wins. Rejected: the MediaWiki API,
-which needs two requests. Allociné's search is never used. Measured coverage
-is in [data-sources.md](data-sources.md).
+**2026-12-19.** One request to the MediaWiki API: `generator=search` with
+`haswbstatement:P6127=<slug>|P4947=<tmdb>` (the TMDB movie id is read from
+the page) and `prop=revisions`, so the answer carries the item's statements and
+its AlloCiné id (P1265). A slug match wins. Rejected: the SPARQL endpoint,
+measured at 5-13 s per query (above our 8 s timeout, and it timed out on an
+absent film), and `list=search` + `wbgetclaims`, which needs two requests.
+The cost is a heavier answer (up to ~50 kB compressed for a big film).
+Allociné's search is never used. Coverage is in
+[data-sources.md](data-sources.md).
 
 ### D-007 Good conduct
 
