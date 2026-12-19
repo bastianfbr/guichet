@@ -1,0 +1,98 @@
+# Decision log
+
+One entry per decision that binds future work. To change one, add an entry
+that supersedes it.
+
+| ID    | Decision                                                            | Status |
+| ----- | ------------------------------------------------------------------- | ------ |
+| D-001 | Product name Guichet; third-party brands never in names or icons    | agreed |
+| D-002 | WXT + strict TypeScript, Manifest V3, Chrome only                   | agreed |
+| D-003 | No UI framework: DOM, closed Shadow DOM, tokens in one file         | agreed |
+| D-004 | Structure enforced by tools                                         | agreed |
+| D-005 | Permissions: storage, Allociné film pages, the Wikidata SPARQL path | agreed |
+| D-006 | One SPARQL query maps a slug, with the TMDB id as fallback          | agreed |
+| D-007 | Good conduct towards Allociné and Wikidata                          | agreed |
+| D-008 | Parse with htmlparser2 in the service worker; no HTML injection     | agreed |
+| D-009 | Versioned cache with TTLs computed in `core`                        | agreed |
+| D-010 | Releases by release-please; workflows chained explicitly            | agreed |
+| D-011 | Agent settings only restrict; auto-approvals are opt-in             | agreed |
+
+---
+
+### D-001 Name
+
+**2026-12-19.** The extension and repo are `guichet`. “Letterboxd” and
+“Allociné” appear only in descriptions that say the project is unaffiliated.
+The icon is the three-bar mark of the mock-up.
+
+### D-002 Stack
+
+**2026-12-19.** WXT generates the manifest and builds with Vite. TypeScript
+strict, pnpm pinned by `packageManager`, Node ≥ 22. Chrome only in v1.
+
+### D-003 UI without a framework
+
+**2026-12-19.** Two small widgets don't pay for a framework. They live in a
+closed Shadow DOM, so page styles and ours never meet. All colours are in
+`src/ui/tokens.css`.
+
+### D-004 Guardrails
+
+**2026-12-19.** 200 lines per file, 60 per function, imports
+`core ← services ← ui/messaging ← entrypoints`, single owners for storage,
+the Allociné fetch and Letterboxd selectors (`scripts/check-owners.sh`),
+reasoned suppressions, no unused code. Git hooks and CI run them.
+
+### D-005 Permissions
+
+**2026-12-19.** `storage`; host permissions
+`https://www.allocine.fr/film/*` and `https://query.wikidata.org/sparql*`;
+content script on `https://letterboxd.com/film/*`. Anything more needs a new
+entry.
+
+### D-006 Film mapping
+
+**2026-12-19.** One SPARQL request asks for the Wikidata item by Letterboxd
+slug (P6127) `UNION` by TMDB movie id (P4947, read from the page), and takes
+its AlloCiné id (P1265); a slug match wins. Rejected: the MediaWiki API,
+which needs two requests. Allociné's search is never used. Measured coverage
+is in [data-sources.md](data-sources.md).
+
+### D-007 Good conduct
+
+**2026-12-19.** At most one Allociné request per film and visit, only for an
+opened film page; in-flight dedupe; cache; 8 s timeout; `credentials: 'omit'`,
+no referrer, no custom header; redirects are not followed (a film without
+box-office redirects to its sheet). Errors are never cached; the content
+script retries a retryable error once, after 30 s. Only numbers are stored.
+
+### D-008 Parsing
+
+**2026-12-19.** A service worker has no `DOMParser`. `htmlparser2` (streaming,
+no DOM) keeps the parser a pure function; an offscreen document would add a
+permission and a lifecycle. The table is chosen by its `<th>` headers: US
+cells also carry `data-heading="Entrées"`. The parser returns only
+`{ firstWeek, cumul, lastWeekEnd }`; ids and dates are added by the service.
+External strings reach the DOM through `textContent` only.
+
+### D-009 Cache
+
+**2026-12-19.** `chrome.storage.local`, keys prefixed `v1:`. Slug → AlloCiné
+id: 30 days. Figures: 6 h if the last week with admissions ended less than 30
+days ago (or its date can't be read), else 7 days. `not-found`: 24 h.
+`error`: never. Durations live in `src/core/cache-rules.ts`, tested with an
+injected clock.
+
+### D-010 Releases
+
+**2026-12-19.** release-please opens the release PR. Events made with
+`GITHUB_TOKEN` don't start other workflows, so `release-please.yml` starts CI
+on its PR and calls `release.yml` itself. It stays off until the owner turns
+it on (`scripts/github-setup.sh --enable-releases`), because it needs GitHub
+Actions to be allowed to open PRs.
+
+### D-011 Agent settings
+
+**2026-12-19.** `.claude/settings.json` holds deny rules and the Stop hook.
+The allow list and the MCP server approval are in
+`.claude/settings.allow.example.json`; a person copies them if they want them.
