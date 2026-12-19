@@ -26,7 +26,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "release": "sh scripts/release.sh",
-    "preview": "vite --config preview/vite.config.ts"
+    "preview": "vite --config preview/vite.config.ts",
+    "icons": "node scripts/icons.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
