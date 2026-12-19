@@ -78,7 +78,7 @@ pnpm preview        # badge and panel with fake data
 pnpm check          # lint, suppressions, unused, types, format, tests
 pnpm lint:fix | format | test | test:watch
 sh scripts/new-fixture.sh <allocine-id>   # one request, never in a loop
-pnpm release        # checks main, then asks release-please for a release PR
+pnpm release        # publishes the package.json version from main
 ```
 
 ## Definition of done

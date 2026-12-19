@@ -2,8 +2,6 @@
 # Repository settings, labels and branch protection. Idempotent.
 #   gh repo create guichet --public --source . --push
 #   sh scripts/github-setup.sh
-# --enable-releases also lets GitHub Actions open PRs and turns on
-# release-please (D-010). That one is for the repository owner.
 set -eu
 cd "$(dirname "$0")/.."
 
@@ -64,13 +62,6 @@ else
 }
 JSON
   echo "Ruleset 'Protect main' added"
-fi
-
-if [ "${1:-}" = --enable-releases ]; then
-  gh api -X PUT "repos/$repo/actions/permissions/workflow" \
-    -f default_workflow_permissions=read -F can_approve_pull_request_reviews=true
-  gh variable set RELEASES_ENABLED --repo "$repo" --body true
-  echo "Releases enabled"
 fi
 
 if [ -z "$(gh issue list --state all --limit 1 --json number --jq '.[].number')" ]; then

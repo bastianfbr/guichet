@@ -8,7 +8,6 @@
   "ignorePatterns": [
     "pnpm-lock.yaml",
     "CHANGELOG.md",
-    ".release-please-manifest.json",
     "test/fixtures",
     ".output",
     ".wxt",
