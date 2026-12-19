@@ -35,7 +35,7 @@ src/
   core/                    # pure: types, formatting, parser, cache rules
   services/                # wikidata, allocine, cache (chrome.storage), resolve-film
   messaging/protocol.ts    # typed content <-> background messages
-  ui/                      # badge, popover, shadow root, tokens.css
+  ui/                      # badge, panel, shadow root, tokens.css
 test/fixtures/             # real, dated Allociné and Wikidata responses
 preview/                   # static page mounting the badge with fake data
 scripts/ store/ docs/
@@ -74,7 +74,7 @@ scripts/ store/ docs/
 pnpm dev            # WXT dev build with reload
 pnpm build          # .output/chrome-mv3, load it unpacked
 pnpm zip            # installable archive
-pnpm preview        # badge and popover with fake data
+pnpm preview        # badge and panel with fake data
 pnpm check          # lint, suppressions, unused, types, format, tests
 pnpm lint:fix | format | test | test:watch
 sh scripts/new-fixture.sh <allocine-id>   # one request, never in a loop

@@ -16,7 +16,6 @@ const shots = [
 for (const { page: name, width, height } of shots) {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 2 })
   await page.goto(`http://localhost:5198/visuals/${name}.html`, { waitUntil: 'networkidle' })
-  await page.waitForTimeout(300) // the popover's 120 ms entrance
   const path = fileURLToPath(new URL(`../docs/assets/${name}.png`, import.meta.url))
   await page.screenshot({ path })
   await page.close()

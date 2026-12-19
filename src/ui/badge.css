@@ -1,10 +1,11 @@
-/* The host covers the poster (2:3); only the badge and popover take clicks. */
+/*
+ * The host sits in the flow, after what the poster box already holds, so the
+ * panel pushes the page down and covers nothing. It stays unpositioned: the
+ * overlay is placed against the poster box.
+ */
 :host {
-  position: absolute;
-  inset: 0 0 auto;
-  aspect-ratio: 2 / 3;
-  z-index: 20;
-  pointer-events: none;
+  display: block;
+  margin-top: 14px;
   /* Letterboxd hides `:not(:defined)`, which our host is. Only !important wins from in here. */
   visibility: visible !important;
   color: var(--g-text);
@@ -21,6 +22,15 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+/* Covers the poster (2:3), letting its own clicks through. */
+.overlay {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 2 / 3;
+  z-index: 20;
+  pointer-events: none;
 }
 
 .badge {
@@ -41,20 +51,6 @@
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
-  cursor: pointer;
-  pointer-events: auto;
-}
-
-/* 44px hit area around the 30px badge. */
-.badge::after {
-  content: '';
-  position: absolute;
-  inset: -8px -4px;
-}
-
-.badge:focus-visible {
-  outline: 2px solid var(--g-value);
-  outline-offset: 2px;
 }
 
 .flag {

@@ -16,6 +16,7 @@ that supersedes it.
 | D-009 | Versioned cache with TTLs computed in `core`                     | agreed |
 | D-010 | Releases by release-please; workflows chained explicitly         | agreed |
 | D-011 | Agent settings only restrict; auto-approvals are opt-in          | agreed |
+| D-012 | Figures are always shown, in the page flow; no hover or click    | agreed |
 
 ---
 
@@ -103,3 +104,10 @@ Releases stay off until the owner turns them on
 **2026-12-19.** `.claude/settings.json` holds deny rules and the Stop hook.
 The allow list and the MCP server approval are in
 `.claude/settings.allow.example.json`; a person copies them if they want them.
+
+### D-012 Figures always shown
+
+**2026-12-19.** The owner wants the figures visible without any gesture. The
+popover is gone: a panel is appended to the poster box, in the page flow, so it
+pushes Letterboxd's content down instead of covering it. The badge stays on the
+poster as a plain label. Supersedes the mock-up's hover behaviour.

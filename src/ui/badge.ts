@@ -1,19 +1,13 @@
 import { formatAdmissions } from '@/src/core/format'
 import { element } from './element'
 
-export function createBadge(doc: Document, cumul: number, popoverId: string): HTMLButtonElement {
-  const figure = formatAdmissions(cumul)
+/** A label on the poster. Hidden from screen readers: the panel says the same. */
+export function createBadge(doc: Document, cumul: number): HTMLDivElement {
   return element(
     doc,
-    'button',
-    {
-      type: 'button',
-      class: 'badge',
-      'aria-expanded': 'false',
-      'aria-controls': popoverId,
-      'aria-label': `Box-office France : ${figure} entrées`,
-    },
-    element(doc, 'span', { class: 'flag', 'aria-hidden': 'true' }),
-    figure,
+    'div',
+    { class: 'badge', 'aria-hidden': 'true' },
+    element(doc, 'span', { class: 'flag' }),
+    formatAdmissions(cumul),
   )
 }
