@@ -1,0 +1,24 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "pages": [
+   {
+    "pageid": 61299410,
+    "ns": 0,
+    "title": "Q61448040",
+    "index": 1,
+    "revisions": [
+     {
+      "slots": {
+       "main": {
+        "contentmodel": "wikibase-item",
+        "contentformat": "application/json",
+        "content": "{\"id\": \"Q61448040\", \"claims\": {\"P6127\": [{\"mainsnak\": {\"datavalue\": {\"value\": \"parasite-2019\"}}, \"rank\": \"normal\"}], \"P4947\": [{\"mainsnak\": {\"datavalue\": {\"value\": \"496243\"}}, \"rank\": \"normal\"}], \"P1265\": [{\"mainsnak\": {\"datavalue\": {\"value\": \"255238\"}}, \"rank\": \"normal\"}]}}"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

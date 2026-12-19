@@ -24,10 +24,14 @@ une API contractuelle : tout peut changer.
 
 - `P6127` : identifiant Letterboxd (le slug). `P1265` : identifiant AlloCiné.
   `P4947` : identifiant TMDB d’un film (confirmé sur `parasite-2019` → 496243).
-- Endpoint retenu : `https://query.wikidata.org/sparql?format=json&query=…`
-  (`access-control-allow-origin: *`, une seule requête pour le slug et TMDB).
-- Écarté : `api.php?action=query&srsearch=haswbstatement:…` puis `wbgetclaims`
-  (CORS correct aussi, mais deux requêtes).
+- Endpoint retenu : `https://www.wikidata.org/w/api.php` avec
+  `action=query&generator=search&gsrsearch=haswbstatement:P6127=<slug>|P4947=<tmdb>`
+  et `prop=revisions&rvprop=content&rvslots=main` : une seule requête,
+  0,2 à 0,8 s, jusqu’à ~46 ko compressés ; CORS `*` avec `origin=*`.
+- Écarté : SPARQL (`query.wikidata.org`), une requête aussi mais 5 à 13 s
+  mesurées, et « upstream request timeout » sur un film absent.
+- Le slug de Wikidata peut être un ancien alias (`beating-hearts-2024` pour
+  `lamour-ouf`) : le repli TMDB le rattrape.
 
 ### Couverture mesurée
 
@@ -51,3 +55,5 @@ pour les films confidentiels et les sorties de la semaine.
 - TMDB : `body[data-tmdb-type="movie"][data-tmdb-id]` ; repli lien
   `themoviedb.org/movie/<id>`.
 - Pas de navigation sans rechargement observée (ni Turbo, ni htmx).
+- Les navigateurs automatisés reçoivent un défi Cloudflare « Security check »
+  après le chargement : le rendu sur la vraie page se vérifie à la main.
