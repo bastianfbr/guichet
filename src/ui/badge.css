@@ -1,0 +1,68 @@
+/* The host covers the poster (2:3); only the badge and popover take clicks. */
+:host {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 2 / 3;
+  z-index: 20;
+  pointer-events: none;
+  color: var(--g-text);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.badge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--g-accent);
+  border-radius: 15px;
+  background: var(--g-badge);
+  color: var(--g-value);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* 44px hit area around the 30px badge. */
+.badge::after {
+  content: '';
+  position: absolute;
+  inset: -8px -4px;
+}
+
+.badge:focus-visible {
+  outline: 2px solid var(--g-value);
+  outline-offset: 2px;
+}
+
+.flag {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--g-flag-blue) 33.34%,
+    var(--g-flag-white) 33.34% 66.67%,
+    var(--g-flag-red) 66.67%
+  );
+}

@@ -1,0 +1,16 @@
+/* Every colour of the extension, from the mock-up. Nowhere else. */
+:host,
+:root {
+  --g-surface: #1c242c;
+  --g-badge: #0d1013;
+  --g-border: #3a4753;
+  --g-value: #ffffff;
+  --g-text: #cfd8e0;
+  --g-label: #9ab0c0;
+  --g-muted: #8a9ba8;
+  --g-accent: #5aa9ff;
+  --g-flag-blue: #3b6fd8;
+  --g-flag-white: #f4f4f4;
+  --g-flag-red: #e0453a;
+  --g-shadow: rgb(0 0 0 / 50%);
+}
