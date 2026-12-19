@@ -14,7 +14,8 @@ export default defineBackground(() => {
   browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
     const request = sender.id === browser.runtime.id ? parseRequest(message) : null
     if (!request) return
-    void resolve(request.film).then(sendResponse)
+    const answer = async () => sendResponse(await resolve(request.film))
+    void answer()
     // Keeps the channel open for the asynchronous answer.
     return true
   })
