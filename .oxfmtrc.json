@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "semi": false,
+  "trailingComma": "all",
+  "printWidth": 100,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "pnpm-lock.yaml",
+    "CHANGELOG.md",
+    ".release-please-manifest.json",
+    "test/fixtures",
+    ".output",
+    ".wxt",
+    ".claude/worktrees",
+    ".playwright-mcp"
+  ]
+}

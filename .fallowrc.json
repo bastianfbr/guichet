@@ -1,0 +1,13 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
+  "rules": {
+    "require-suppression-reason": "error"
+  },
+  "health": {
+    "maxUnitSize": 60,
+    "maxCrap": 100000
+  },
+  "audit": {
+    "gate": "new-only"
+  }
+}
